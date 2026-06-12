@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <title>Quiz-Game</title>
+</head>
+
+<body>
+  <div class="screen active" id="screen-start">
+    <div class="start-card">
+      <div class="badge">10 Questions</div>
+      <h1>Quiz<br /><span>Time!</span></h1>
+      <p>
+        Test your knowledge across science, geography, history and culture.
+        How many can you get right?
+      </p>
+      <div class="stats-row">
+        <div class="stat"><span>10</span>Questions</div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span>15s</span>Per question</div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span>10</span>Max score</div>
+      </div>
+      <button id="start-btn" class="btn-primary">Start Quiz</button>
+    </div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+  </div>
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-layout">
+      <header class="quiz-header">
+        <div class="question-counter">
+          <span id="current-question">1</span>
+          <span class="counter-sep">/</span>
+          <span id="total-questions">10</span>
+        </div>
+        <div class="score-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span id="score">0</span>
+        </div>
+      </header>
+      <div class="timer-bar-wrap">
+        <div class="timer-bar" id="timer-bar"></div>
+      </div>
+
+      <main class="question-area">
+        <div class="category-label" id="category-label">Science</div>
+        <h2 id="question-text">Question goes here</h2>
+      </main>
+
+      <div class="options-grid" id="options-grid">
+        <!-- Options injected by JS -->
+      </div>
+
+      <div class="feedback-bar" id="feedback-bar">
+        <span id="feedback-icon">✓</span>
+        <span id="feedback-text">Correct!</span>
+      </div>
+    </div>
+    <div class="bg-glow glow-quiz"></div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="screen" id="screen-results">
+    <div class="results-card">
+      <div class="results-icon" id="results-icon">🏆</div>
+      <h2 id="results-title">Excellent!</h2>
+      <p id="results-subtitle">You really know your stuff.</p>
+
+      <div class="score-display">
+        <span id="final-score">0</span>
+        <span class="score-total">/ 10</span>
+      </div>
+
+      <div class="results-breakdown">
+        <div class="breakdown-item correct">
+          <span id="correct-count">0</span>
+          <label>Correct</label>
+        </div>
+        <div class="breakdown-item wrong">
+          <span id="wrong-count">0</span>
+          <label>Wrong</label>
+        </div>
+        <div class="breakdown-item accuracy">
+          <span id="accuracy">0%</span>
+          <label>Accuracy</label>
+        </div>
+      </div>
+      <button id="restart-btn" class="btn-primary">Play Again</button>
+    </div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-3"></div>
+  </div>
+  <script src="./assets/js/app.js"></script>
+</body>
+
+</html>
